@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>დაჯავშნა</title>
+    <link rel="icon" href="/img//stic.png" type="image/png"> 
+     <link rel="stylesheet" href="booking_style.css">
+</head>
+<body>
+
+    <section class="menu-section">
+        <div class="menu-buttons">
+            <a href="registration.html" class="button">რეგისტრაცია</a>
+            <a href="index.html" class="button">მთავარი</a>
+            <a href="about.html" class="button">ჩვენს შესახებ</a>
+            <a href="booking.html" class="button active">დაჯავშნა</a>
+            <a href="https://www.google.com" target="_blank" class="button">კონტაქტები</a>
+        </div>
+    </section>
+
+    <section class="booking-content-section">
+        <div class="booking-header">
+            <h2>ტურების დაჯავშნა</h2>
+            <p>აირჩიეთ თქვენთვის სასურველი ტური და დაჯავშნეთ მარტივად.</p>
+        </div>
+
+        <div class="booking-grid">
+            <div class="booking-item">
+                <div class="item-header">
+                    <h3>მარტვილის კანიონი</h3>
+                    <p class="price">250 ლარი</p>
+                </div>
+                <ul class="item-details">
+                    <li>**დრო:** 9-20 ივნისი</li>
+                    <li>**ადგილი:** მარტვილის კანიონი</li>
+                    <li>**სირთულე:** საშუალო</li>
+                    <li>**ადგილების რაოდენობა:** 8 კაცი</li>
+                </ul>
+                <button class="buy-button" onclick="handlePurchase('მარტვილის კანიონი', 250)">ყიდვა</button>
+            </div>
+
+            <div class="booking-item">
+                <div class="item-header">
+                    <h3>კოლხეთის ნაციონალური პარკი</h3>
+                    <p class="price">40 ლარი</p>
+                </div>
+                <ul class="item-details">
+                    <li>**დრო:** 19 ივლისი</li>
+                    <li>**ადგილი:** კოლხეთის ნაციონალური პარკი</li>
+                    <li>**სირთულე:** მარტივი</li>
+                    <li>**ადგილების რაოდენობა:** შეუზღუდავი</li>
+                </ul>
+                <button class="buy-button" onclick="handlePurchase('კოლხეთის ნაციონალური პარკი', 40)">ყიდვა</button>
+            </div>
+
+            <div class="booking-item">
+                <div class="item-header">
+                    <h3>ლისის ტბა - ველო ტური</h3>
+                    <p class="price">30 ლარი</p>
+                </div>
+                <ul class="item-details">
+                    <li>**დრო:** 19 ივლისი</li>
+                    <li>**ადგილი:** ლისის ტბა</li>
+                    <li>**სირთულე:** მარტივი</li>
+                    <li>**ტრანსპორტი:** ველოსიპედი</li>
+                </ul>
+                <button class="buy-button" onclick="handlePurchase('ლისის ტბა - ველო ტური', 30)">ყიდვა</button>
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="footer-section">
+        <div class="social-links">
+            <a href="https://www.facebook.com" target="_blank">Facebook</a>
+            <a href="https://wa.me/995555123456" target="_blank">WhatsApp</a> <a href="https://www.instagram.com" target="_blank">Instagram</a>
+            <a href="https://www.youtube.com" target="_blank">YouTube</a>
+        </div>
+        <div class="footer-logo">
+            <img src="logo.png" alt="კომპანიის ლოგო"> </div>
+    </footer>
+
+    <script>
+        function handlePurchase(tourName, price) {
+            // აქ არის მარტივი JavaScript ფუნქცია
+            // რეალურ პროექტში, ამ ეტაპზე მომხმარებელი გადამისამართდება გადახდის სისტემაზე
+            // ან გამოუჩნდება ფორმა საბანკო მონაცემების შესაყვანად (უსაფრთხოების პროვაიდერის მიერ).
+
+            const confirmPurchase = confirm(`გსურთ დაჯავშნოთ ტური "${tourName}"? ღირებულება: ${price} ლარი.`);
+            
+            if (confirmPurchase) {
+                // აქ შეგიძლიათ შეამოწმოთ, არის თუ არა მომხმარებელი დარეგისტრირებული
+                // ეს მოითხოვს ბექენდთან კომუნიკაციას.
+                // ამ მაგალითისთვის, უბრალოდ გამოვიტანთ შეტყობინებას:
+                alert(`თქვენ წარმატებით დაჯავშნეთ "${tourName}". ამის შემდეგ გადახვალთ გადახდის გვერდზე.`);
+                
+                // თუ გსურთ გადამისამართება რეგისტრაციის გვერდზე, თუ არ არის დარეგისტრირებული (ფრონტენდ მაგალითი):
+                // const isUserLoggedIn = false; // ეს ინფორმაცია ბექენდიდან უნდა მოდიოდეს
+                // if (!isUserLoggedIn) {
+                //     window.location.href = 'registration.html'; 
+                // } else {
+                //     // გააგრძელეთ გადახდის პროცესი
+                //     alert(`გადადიხართ გადახდის გვერდზე ${tourName}-სთვის.`);
+                // }
+
+            } else {
+                alert("დაჯავშნა გაუქმდა.");
+            }
+        }
+    </script>
+</body>
+</html>

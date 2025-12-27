@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>რეგისტრაცია</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/img//stic.png" type="image/png"> 
+     <link rel="stylesheet" href="registration_style.css">
+</head>
+<body>
+
+    <div class="background-image-container">
+        <img src="/img/pgtwo.jpg" alt="likaland's photo" style="width: 100%; height:  auto;">
+     </div>
+
+    <section class="registration-form-section">
+        <div class="form-container">
+            <form id="registrationForm" action="register.php" method="POST" enctype="multipart/form-data" autocomplete="on" novalidate onsubmit="return validateRegistration(event);">
+                <h2>რეგისტრაცია</h2>
+
+                <div class="form-group">
+                    <label for="firstName">სახელი:</label>
+                    <input type="text" id="firstName" name="firstName" required placeholder="შეიყვანეთ სახელი">
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">გვარი:</label>
+                    <input type="text" id="lastName" name="lastName" required placeholder="შეიყვანეთ გვარი">
+                </div>
+
+                <div class="form-group">
+                    <label for="personalId">პირადი ნომერი:</label>
+                    <input type="text" id="personalId" name="personalId" required pattern="[0-9]{11}" title="გთხოვთ, შეიყვანოთ 11 ციფრი" placeholder="შეიყვანეთ პირადი ნომერი">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">ელ-ფოსტა:</label>
+                    <input type="email" id="email" name="email" required placeholder="შეიყვანეთ ელ-ფოსტა">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">ტელეფონის ნომერი:</label>
+                    <input type="tel" id="phone" name="phone" required pattern="[0-9]{9,15}" title="გთხოვთ, შეიყვანოთ ტელეფონის ნომერი (9-15 ციფრი)" placeholder="შეიყვანეთ ტელეფონის ნომერი">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">მისამართი (არასავალდებულო):</label>
+                    <input type="text" id="address" name="address" placeholder="შეიყვანეთ მისამართი">
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="isAdult" name="isAdult">
+                    <label for="isAdult">ვადასტურებ, რომ ვარ სრულწლოვანი.</label>
+                </div>
+
+                <button type="submit">რეგისტრაცია</button>
+
+                <div id="registrationMessage" class="message"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="social-links">
+            <a href="https://www.facebook.com" target="_blank">Facebook</a>
+            <a href="https://wa.me/995555123456" target="_blank">WhatsApp</a> <a href="https://www.instagram.com" target="_blank">Instagram</a>
+            <a href="https://www.youtube.com" target="_blank">YouTube</a>
+        </div>
+        <div class="footer-logo">
+            <img src="logo.png" alt="კომპანიის ლოგო"> </div>
+    </footer>
+
+    <script>
+        function validateRegistration(event) {
+            const isAdultCheckbox = document.getElementById('isAdult');
+            const messageDiv = document.getElementById('registrationMessage');
+
+            event.preventDefault();
+
+            const requiredFields = ['firstName', 'lastName', 'personalId', 'email', 'phone'];
+            for (const fieldId of requiredFields) {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    messageDiv.textContent = 'გთხოვთ, შეავსოთ ყველა სავალდებულო ველი.';
+                    messageDiv.style.color = 'red';
+                    return false;
+                }
+            }
+
+            if (!isAdultCheckbox.checked) {
+                messageDiv.textContent = 'რეგისტრაციისთვის აუცილებელია იყოთ სრულწლოვანი.';
+                messageDiv.style.color = 'red';
+                return false;
+            }
+
+            messageDiv.textContent = 'თქვენ წარმატებით გაიარეთ რეგისტრაცია!';
+            messageDiv.style.color = 'green';
+
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('personalId').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('address').value = '';
+            isAdultCheckbox.checked = false;
+
+            setTimeout(() => {
+                messageDiv.textContent = '';
+            }, 5000);
+
+            return false;
+        }
+    </script>
+</body>
+</html>

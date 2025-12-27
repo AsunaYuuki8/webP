@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ატვირთე ფოტო</title>
+    <link rel="stylesheet" href="style.css"> <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f0f8f0;
+            padding: 20px;
+        }
+        .upload-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        .upload-container h2 {
+            color: #2f4f4f;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+        .upload-form label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .upload-form input[type="file"] {
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .upload-form input[type="submit"] {
+            background-color: #3cb371;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .upload-form input[type="submit"]:hover {
+            background-color: #2e8b57;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-container">
+        <h2>ატვირთე პროფილის ფოტო</h2>
+        <form action="upload_handler.php" method="POST" enctype="multipart/form-data" class="upload-form">
+            <label for="profilePhoto">აირჩიე ფოტო:</label>
+            <input type="file" name="profilePhoto" id="profilePhoto" accept="image/*" required>
+            <input type="submit" value="ატვირთვა">
+        </form>
+        <?php
+            // PHP-ის კოდი აქ არ უნდა იყოს, ეს HTML ფაილია.
+            // შეტყობინებები `upload_handler.php`-დან იქნება.
+        ?>
+        <p class="message" id="uploadMessage"></p>
+    </div>
+
+    <script>
+        // Check for URL parameters for messages from upload_handler.php
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const message = urlParams.get('message');
+        const uploadMessageDiv = document.getElementById('uploadMessage');
+
+        if (status && message) {
+            uploadMessageDiv.textContent = decodeURIComponent(message);
+            if (status === 'success') {
+                uploadMessageDiv.classList.add('success');
+            } else {
+                uploadMessageDiv.classList.add('error');
+            }
+        }
+    </script>
+</body>
+</html>
